@@ -11,7 +11,7 @@ from .tools import TOOLS
 from .types import AssistantMessage, Done, Provider, TextDelta, Usage, UserMessage
 
 
-DEFAULT_MAX_TOKENS = 10000
+MAX_TOKENS = 10000
 
 
 def display(event: AgentEvent, *, provider_name: str, model: str) -> None:
@@ -32,7 +32,7 @@ def display(event: AgentEvent, *, provider_name: str, model: str) -> None:
 
 
 def ask(provider: Provider, prompt: str, model: str, stream: bool,
-        max_turns: int = DEFAULT_MAX_TURNS, max_tokens: int | None = DEFAULT_MAX_TOKENS, *,
+        max_turns: int = DEFAULT_MAX_TURNS, max_tokens: int | None = MAX_TOKENS, *,
         provider_name: str | None = None) -> AssistantMessage:
     route = f" via {provider_name}" if provider_name else ""
     return run_agent(
@@ -61,7 +61,7 @@ def main() -> int:
     parser.add_argument("--model", help="Override the selected provider's default model")
     parser.add_argument("--max-turns", type=int, default=DEFAULT_MAX_TURNS,
                         help="Maximum model turns per invocation (default: %(default)s)")
-    parser.add_argument("--max-tokens", type=int, default=DEFAULT_MAX_TOKENS,
+    parser.add_argument("--max-tokens", type=int, default=MAX_TOKENS,
                         help="Maximum output tokens per model turn (default: %(default)s)")
     args = parser.parse_args()
     if not args.prompt.strip():
