@@ -44,7 +44,7 @@ A `toolUse` turn prints the tool name, then its result line count or error messa
 
 ## How it works
 
-The CLI sends the prompt and available tool definitions to the selected model. When the model requests a tool, myPie executes it locally, attaches its result to the conversation, and asks the model to continue. This lets one answer depend on several steps, such as finding a function, reading its implementation, and checking a related test. A run allows up to 20 model turns by default. Each model turn requests up to 10,000 output tokens. Edit `DEFAULT_MAX_TOKENS` in `src/main.py` to change the project default, or pass `--max-tokens` for one run.
+The CLI sends the prompt and available tool definitions to the selected model. When the model requests a tool, myPie executes it locally, attaches its result to the conversation, and asks the model to continue. This lets one answer depend on several steps, such as finding a function, reading its implementation, and checking a related test. A run allows up to 20 model turns by default. Each model turn requests up to 10,000 output tokens. Edit `MAX_TOKENS` in `src/main.py` to change the project default, or pass `--max-tokens` for one run.
 
 | Tool | What it does |
 | --- | --- |
